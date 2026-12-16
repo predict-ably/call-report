@@ -478,6 +478,8 @@ The body explains why the change was made, not only what changed. Generated file
 - Add the `run-exhaustive` label when the change affects what the FCA archive contains or how it is parsed. Add `no-changelog` to maintenance-only changes.
 - Pull requests are squash merged, so each one becomes a single commit on `main`.
 
+**Session handoff.** Work that spans sessions is handed off through the branch. `/wrap-up` commits the work in progress, writes `.claude/handoff.md`, and pushes. `/resume <branch>` in a new session checks the branch out and continues from the handoff. The handoff file lives only on the work branch. Delete it in its own commit before opening the pull request, so it never reaches `main`. Both skills are in `.claude/skills/`.
+
 ## Working style
 - Run `pre-commit`, `ruff`, `mypy`, and `pytest` before considering any change done.
 - Fix the underlying issue rather than suppressing a check. Use `# noqa`, `# type: ignore`, or `# numpydoc ignore` only when the check is genuinely wrong for that line, for example when two hooks make contradictory demands on the same object (ruff's `D418` forbids docstrings on `@typing.overload` stubs while numpydoc requires one). Then use the narrowest suppression available (`# numpydoc ignore=<CODE>` over a blanket `# noqa`), on that object only.
